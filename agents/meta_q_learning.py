@@ -301,4 +301,63 @@ class MetaQLearningAgent:
                 'episode_lengths': [],
                 'alpha_history': []
             })
+    
+    def train_offline(self, replay_buffer, n_iterations: int = 10000, batch_size: int = 32):
+        """
+        Train agent on offline data from replay buffer.
+        
+        Args:
+            replay_buffer: OfflineReplayBuffer with transitions
+            n_iterations: Number of training iterations
+            batch_size: Batch size for sampling
+        """
+        print(f"Starting offline training for {n_iterations} iterations...")
+        
+        td_errors = []
+        
+        for iteration in range(n_iterations):
+            # Sample batch
+            batch = replay_buffer.sample_batch(batch_size)
+            
+            if len(batch) == 0:
+                print("Warning: Empty batch, skipping iteration")
+                continue
+            
+            # Update on each transition
+            iteration_td_errors = []
+            for transition in batch:
+                # Standard Q-learning update
+                self.update(
+                    transition.state,
+                    transition.action,
+                    transition.reward,
+                    transition.next_state,
+                    transition.done
+                )
+                
+                # Track TD error for monitoring
+                q_values = self._get_q_values(transition.state)
+                current_q = q_values[transition.action]
+                
+                if transition.done:
+                    target = transition.reward
+                else:
+                    next_q_values = self._get_q_values(transition.next_state)
+                    target = transition.reward + self.discount_factor * np.max(next_q_values)
+                
+                td_error = abs(target - current_q)
+                iteration_td_errors.append(td_error)
+            
+            # Log progress
+            if len(iteration_td_errors) > 0:
+                avg_td_error = np.mean(iteration_td_errors)
+                td_errors.append(avg_td_error)
+            
+            if (iteration + 1) % 1000 == 0:
+                recent_td = np.mean(td_errors[-1000:]) if td_errors else 0
+                print(f"Iteration {iteration + 1}/{n_iterations} - Avg TD Error: {recent_td:.4f}")
+        
+        print(f"Offline training complete. Final TD Error: {np.mean(td_errors[-100:]):.4f}")
+        
+        return td_errors
 

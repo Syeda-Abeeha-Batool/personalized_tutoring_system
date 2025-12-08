@@ -2,7 +2,7 @@
 
 A Complete Architecture, Implementation Guide, and Demo Instructions
 
-------------------------------------------------------------------------
+---
 
 ## 📌 Overview
 
@@ -12,22 +12,22 @@ The goal is to adapt teaching strategies dynamically using meta-learning
 on top of classical Q-learning to estimate optimal pedagogical actions
 for individual students.
 
-------------------------------------------------------------------------
+---
 
 ## 🎯 Objective
 
--   Build a **synthetic student simulator** with multiple learning
-    profiles\
--   Train:
-    -   **Baseline Q-learning tutor**
-    -   **Meta-Q-learning tutor** (learns learning rates + state-action
-        shaping)
--   Build a **tutoring environment**\
--   Compare both models\
--   Provide a minimal **React frontend** for a demo\
--   Prepare results suitable for a **research paper**
+- Build a **synthetic student simulator** with multiple learning
+  profiles\
+- Train:
+  - **Baseline Q-learning tutor**
+  - **Meta-Q-learning tutor** (learns learning rates + state-action
+    shaping)
+- Build a **tutoring environment**\
+- Compare both models\
+- Provide a minimal **React frontend** for a demo\
+- Prepare results suitable for a **research paper**
 
-------------------------------------------------------------------------
+---
 
 ## 📁 Project Structure
 
@@ -69,42 +69,48 @@ for individual students.
     ├── requirements.txt
     └── README.md
 
-------------------------------------------------------------------------
+---
 
 ## 🧠 1. Synthetic Student Simulator
 
 We simulate 4 student types:
 
-  Type                         Description           Behavior
-  ---------------------------- --------------------- -------------------------
-  Slow Learner                 Improves gradually    Reward increases slowly
-  Fast Learner                 Quickly adapts        High early rewards
-  Forgetful                    Loses past learning   Reward fluctuates
-  Resistant / Low Engagement   Hard to teach         Reward stays low
+Type Description Behavior
+
+---
+
+Slow Learner Improves gradually Reward increases slowly
+Fast Learner Quickly adapts High early rewards
+Forgetful Loses past learning Reward fluctuates
+Resistant / Low Engagement Hard to teach Reward stays low
 
 Simulator outputs: - Reward\
+
 - Updated mastery\
 - Stochastic response
 
-------------------------------------------------------------------------
+---
 
 ## 🏫 2. Tutoring Environment
 
 State features: - Mastery level\
+
 - Engagement\
 - Learning profile estimate\
 - Last action
 
 Actions: - Teach concept\
+
 - Give practice problem\
 - Give hint\
 - Give advanced question\
 - Skip or reinforce
 
 Reward: - Based on correctness\
-- + small shaping reward for engagement
 
-------------------------------------------------------------------------
+- - small shaping reward for engagement
+
+---
 
 ## 🤖 3. Baseline Q-Learning Agent
 
@@ -112,18 +118,19 @@ Standard Q-table:
 
     Q[s,a] ← Q[s,a] + α * ( r + γ max(Q[s’, :]) − Q[s,a] )
 
-------------------------------------------------------------------------
+---
 
 ## ⚡ 4. Meta-Q-Learning Agent
 
 Learns: - Learning rate **α** per state\
+
 - Action bias using meta-gradient:
 
-    α ← α + β * ∂Loss/∂α
+  α ← α + β \* ∂Loss/∂α
 
 The meta-learner tunes the base Q-learner online.
 
-------------------------------------------------------------------------
+---
 
 ## 🏋️ 5. Training Scripts
 
@@ -143,24 +150,25 @@ The meta-learner tunes the base Q-learner online.
 
     python training/evaluate.py
 
-------------------------------------------------------------------------
+---
 
 ## 📊 6. Research Paper Results
 
 The system will automatically produce:
 
--   Learning curves\
--   Reward progression\
--   Performance across student types\
--   Comparative table between Q-learning and Meta-Q-learning
+- Learning curves\
+- Reward progression\
+- Performance across student types\
+- Comparative table between Q-learning and Meta-Q-learning
 
-------------------------------------------------------------------------
+---
 
 ## 🌐 7. React Frontend (Real-time Demo)
 
 A complete React frontend for real-time interaction with the tutoring system.
 
 **Features:**
+
 - Student profile selection
 - Real-time tutoring steps with visual feedback
 - Interactive Q-value graphs
@@ -170,11 +178,13 @@ A complete React frontend for real-time interaction with the tutoring system.
 **To run the frontend:**
 
 1. **Start the backend server:**
+
    ```bash
    python backend/app.py
    ```
 
 2. **In a new terminal, start the React frontend:**
+
    ```bash
    cd frontend
    npm install
@@ -185,12 +195,13 @@ A complete React frontend for real-time interaction with the tutoring system.
    Navigate to `http://localhost:3000`
 
 The frontend will connect to the backend API and allow you to:
+
 - Select different student types and agents
 - Watch real-time tutoring sessions
 - See Q-values update as actions are taken
 - View session statistics and recommendations
 
-------------------------------------------------------------------------
+---
 
 ## 🧪 8. Demo Flow
 
@@ -200,31 +211,35 @@ The frontend will connect to the backend API and allow you to:
 4.  Launch frontend: `cd frontend && npm start`\
 5.  Interactively show how the meta-agent adapts in real-time
 
-------------------------------------------------------------------------
+---
 
 ## 🚀 Quick Start
 
 ### Training and Evaluation
 
 1. **Install Python dependencies:**
+
    ```bash
    pip install -r requirements.txt
    ```
 
 2. **Run the complete demo (trains both agents and compares):**
+
    ```bash
    python demo.py
    ```
+
    This will train both agents and generate comparison results.
 
 3. **Or train/evaluate separately:**
+
    ```bash
    # Train Q-learning
    python training/train_q.py --episodes 500
-   
+
    # Train Meta-Q-learning
    python training/train_meta_q.py --episodes 500
-   
+
    # Evaluate and compare
    python training/evaluate.py
    ```
@@ -234,6 +249,7 @@ The frontend will connect to the backend API and allow you to:
 1. **Make sure models are trained** (run `python demo.py` first)
 
 2. **Install Node.js dependencies:**
+
    ```bash
    cd frontend
    npm install
@@ -241,11 +257,13 @@ The frontend will connect to the backend API and allow you to:
    ```
 
 3. **Start the backend server** (Terminal 1):
+
    ```bash
    python backend/app.py
    ```
 
 4. **Start the React frontend** (Terminal 2):
+
    ```bash
    cd frontend
    npm start
@@ -255,12 +273,46 @@ The frontend will connect to the backend API and allow you to:
 
 See `START_FRONTEND.md` for detailed instructions.
 
+## 🔬 9. Real Data Integration (NEW!)
+
+The system now supports training and evaluation on **real tutoring datasets** like ASSISTments!
+
+**Features:**
+
+- Load real student interaction logs
+- Extract features (mastery, engagement) from actual data
+- Train Meta-Q-Learning offline on historical data
+- Evaluate on unseen students with generalization metrics
+
+**Quick Start with Real Data:**
+
+1. **Download ASSISTments dataset:**
+
+   - Visit: https://sites.google.com/site/assistmentsdata/
+   - Download "skill builder" dataset
+   - Place CSV in `data/` directory
+
+2. **Run complete experiment:**
+
+   ```bash
+   python run_real_data_experiment.py --data data/assistments.csv --students 1000 --iterations 10000
+   ```
+
+3. **View results:**
+   - Training curve: `results/training_curve.png`
+   - Val vs Test comparison: `results/val_vs_test_comparison.png`
+   - Trained agent: `models/meta_q_real_data.pkl`
+
+**See `REAL_DATA_GUIDE.md` for detailed documentation.**
+
+---
+
 ## 📝 Citation (if needed)
 
     This project uses classical Q-learning and meta-gradient methods
     applied to personalized tutoring environments.
 
-------------------------------------------------------------------------
+---
 
 ## 👩‍💻 Contact
 

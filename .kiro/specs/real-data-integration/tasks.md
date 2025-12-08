@@ -139,32 +139,46 @@ This plan implements MINIMAL real data integration for Meta-Q-Learning. Focus is
   - _Requirements: 6.4_
 
 - [ ] 8. Create evaluation script for real data
-- [ ] 8.1 Write `evaluate_real_data.py` script
+- [ ] 8.1 Implement train/test split with validation
+
+  - Split students 70% train, 15% validation, 15% test (completely unseen)
+  - Ensure no student appears in multiple splits
+  - Log split statistics (students per split, interactions per split)
+  - _Requirements: 6.1_
+
+- [ ] 8.2 Write `evaluate_real_data.py` script
 
   - Load trained agent
-  - Split students into train/test
-  - Evaluate on held-out students
-  - Compare TD3, TD3-context, MQL
+  - Evaluate on validation set (seen during training)
+  - Evaluate on test set (completely unseen students)
+  - Compare TD3, TD3-context, MQL on both sets
   - _Requirements: 6.1, 6.2_
 
-- [ ] 8.2 Implement adaptation evaluation
+- [ ] 8.3 Implement adaptation evaluation
 
   - For each test student, use first 200 timesteps for adaptation
   - Measure reward on remaining timesteps
   - Report mean/std across test students
+  - Verify performance on unseen data is within 20% of validation performance
   - _Requirements: 6.2_
 
-- [ ] 8.3 Generate comparison plots
+- [ ] 8.4 Generate comparison plots
 
-  - Bar plot: TD3 vs TD3-context vs MQL on test students
+  - Bar plot: TD3 vs TD3-context vs MQL on validation vs test students
   - Line plot: Reward vs. adaptation timesteps
+  - Show generalization gap (validation - test performance)
   - Save to results/real_data_comparison.png
   - _Requirements: 6.3_
 
-- [ ]\* 8.4 Write property test for adaptation improvement
+- [ ]\* 8.5 Write property test for adaptation improvement
 
   - **Property 9: Adaptation improves over meta-trained policy**
   - **Validates: Requirements 4.1, 4.4**
+
+- [ ]\* 8.6 Write property test for cross-dataset consistency
+
+  - **Property 10: Cross-dataset state representation consistency**
+  - **Validates: Requirements 2.4, 5.3**
 
 - [ ] 9. Create simple demo notebook
 - [ ] 9.1 Write Jupyter notebook `demo_real_data.ipynb`
