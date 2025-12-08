@@ -25,9 +25,9 @@ wheels/
 
 # Models and results
 models/*.pkl
-results/*.png
+# results/*.png
 results/*.json
-
+results/evaluation_data.pkl
 # IDE
 .vscode/
 .idea/
